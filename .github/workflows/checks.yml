@@ -25,7 +25,7 @@ permissions: {}
 
 jobs:
   preflight:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: Preflight
     outputs:
       repository: ${{ steps.repository.outputs.repository }}
@@ -59,7 +59,7 @@ jobs:
           fi
 
   owner:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: Owner
     needs: preflight
     if: needs.preflight.outputs.removal != 'true'
@@ -84,7 +84,7 @@ jobs:
           REPOSITORY: ${{needs.preflight.outputs.repository}}
 
   editable:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: Editable PR
     steps:
       - name: Check out repository
@@ -105,7 +105,7 @@ jobs:
         run: python3 -m scripts.check.edits
 
   releases:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: Releases
     needs: preflight
     if: needs.preflight.outputs.removal != 'true'
@@ -130,7 +130,7 @@ jobs:
           REPOSITORY: ${{needs.preflight.outputs.repository}}
 
   removed:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: Removed repository
     needs: preflight
     if: needs.preflight.outputs.removal != 'true'
@@ -154,7 +154,7 @@ jobs:
           REPOSITORY: ${{needs.preflight.outputs.repository}}
 
   existing:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: Existing repository
     needs: preflight
     if: needs.preflight.outputs.removal != 'true'
@@ -178,7 +178,7 @@ jobs:
           REPOSITORY: ${{needs.preflight.outputs.repository}}
 
   hassfest:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: Hassfest
     needs: preflight
     if: needs.preflight.outputs.category == 'integration' && needs.preflight.outputs.removal != 'true'
@@ -199,7 +199,7 @@ jobs:
             ghcr.io/home-assistant/hassfest:latest
 
   hacs:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository && 'ubuntu-latest' || 'instabox-medium' }}
     name: HACS action
     needs: preflight
     if: needs.preflight.outputs.removal != 'true'
